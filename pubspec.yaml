@@ -1,0 +1,59 @@
+name: architekt
+description: ARCHITEKT - バグの大地を統べろ - Java学習クイズRPG
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 状態管理
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # ルーティング
+  go_router: ^13.2.0
+
+  # ローカルDB
+  hive_flutter: ^1.1.0
+
+  # アニメーション
+  lottie: ^3.1.0
+
+  # 音声
+  audioplayers: ^6.0.0
+
+  # API通信（将来対応）
+  dio: ^5.4.3
+
+  # フォント
+  google_fonts: ^6.2.1
+
+  # ユーティリティ
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.9
+  freezed: ^2.4.7
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/
+    - assets/images/characters/
+    - assets/images/enemies/
+    - assets/images/backgrounds/
+    - assets/images/ui/
+    - assets/animations/
+    - assets/audio/bgm/
+    - assets/audio/se/

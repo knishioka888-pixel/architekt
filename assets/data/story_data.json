@@ -1,0 +1,832 @@
+﻿{
+    "chapters":  [
+                     {
+                         "id":  0,
+                         "boss_name":  "起動不能の廃端末",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "錆びついた大地に、壊れた端末が無数に転がっていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ここがバグの大地の入り口だよ！なんか怖いね…"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "…起動…できぬ…それがこの世界の真実だ…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "あ、しゃべった！？でも諦めちゃダメだよね！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（キーボードをそっと握りしめた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "廃端末がかすかな光を放ち、静かに消えていった。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "やったー！最初の一歩だよ！すごいすごい！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（小さく頷き、前を向いた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  1,
+                         "boss_name":  "型狂いのグリッチ",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "データの霧が立ち込める谷に、ぐにゃりと歪んだ影が現れた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "うわっ、形がバラバラ！あれが型狂いのグリッチだね！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "intにStringを…文字列に整数を…混ぜてやろう…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "型を正しく宣言すれば怖くないよ！一緒に覚えよう！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（構文書きを脳内で繰り返した）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "歪んだ影は正しい型に縛られ、霧とともに晴れていった。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "変数の型ってだいじなんだね！完璧だったよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（手のひらを開き、データの光を見つめた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  2,
+                         "boss_name":  "計算狂いのカリキュレータ",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "無数の数式が空中を飛び交う廃工場に、巨大な演算機が鎮座していた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "あの数式、ぜんぶ間違ってる！答えがでたらめだよ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "1＋1＝3！割り算の余りは無限だ！論理など無意味！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "演算子を正しく使えば絶対に勝てるよ、信じて！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（空中の数式を指でなぞった）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "狂った数式が次々と正解に書き換えられ、工場に静寂が戻った。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "％も÷も完璧だったよ！算数より難しかったね！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（額の汗をぬぐい、微笑んだ）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  3,
+                         "boss_name":  "無限ループの双子",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "同じ景色がどこまでも続く回廊に、鏡合わせの二体が立っていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "おんなじ動作をずっと繰り返してる！これが無限ループ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "ぐるぐる…ぐるぐる…終わりなどない…永遠に回れ…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ループには必ず終了条件が必要なんだよ！覚えてね！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（回廊の壁に終了フラグを刻んだ）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "双子は同時に動きを止め、回廊の景色がようやく前へ進んだ。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "breakの使い方、バッチリだったよ！ループ制覇！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（双子の残像を振り返り、歩き出した）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  4,
+                         "boss_name":  "無限増殖バグ",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "見渡す限り同じ形のバグが増え続け、大地を埋め尽くしていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "増えてる増えてる！配列に収まりきれてないよ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "for文で産まれ…for文で増え…お前を飲み込んでやる！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "配列のサイズをしっかり管理すれば怖くないよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（配列の境界線を地面に引いた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "増殖は止まり、整然と並んだデータが穏やかに輝いた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "for文と配列の組み合わせ、完璧すぎる！天才！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（整列したデータをそっと撫でた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  5,
+                         "boss_name":  "境界越えの大蛇",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "深い渓谷の底から、配列の枠を食い破った巨大な蛇が這い上がってきた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ArrayIndexOutOfBoundsException！あの蛇が原因だ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "境界などというものは…美しくない…全て侵してやる…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "インデックスは0から始まるよ！境界を守って！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（配列の長さを確認し、構えた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "大蛇は正しい境界の内側に封じられ、渓谷に静けさが戻った。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "境界チェック完璧！もう配列は怖くないね！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（渓谷の向こうを静かに見据えた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  6,
+                         "boss_name":  "スコープの幽霊",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "廃墟に漂う霊は、呼ばれるたびに姿を変え、答えを消し去っていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "変数が見えたり消えたり！スコープの幽霊だよこれ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "メソッドの外では…私は存在しない…覚えておけ…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ローカル変数とグローバル変数の違いを掴もう！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（変数の宣言場所を丁寧に確かめた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "幽霊は正しいスコープに縛られ、廃墟に光が差し込んだ。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "スコープ完全理解！もう幽霊には会わないよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（光の中で深く息を吸った）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  7,
+                         "boss_name":  "裸のデータ群",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "構造を持たないデータが嵐のように渦巻き、大地を荒らしていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "バラバラすぎて何も分からない！クラスが必要だよ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "我々は自由だ…名も型も構造も…いらぬ…いらぬ！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "クラスで包めば整理できるよ！オブジェクト指向の出番！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（クラスの設計図を空中に描いた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "データは美しいクラスの形に収まり、嵐が穏やかな風に変わった。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "クラス設計バッチリ！世界が整ってきたよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（整ったデータを眺め、静かに頷いた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  8,
+                         "boss_name":  "コピーペーストの怪物（前編）",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "全く同じコードの塊が幾重にも重なり、異臭を放つ巨体が立ちふさがった。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "同じコードが何十個も！これってすごく危ない匂いがする！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "コピーして…ペーストして…それの何が悪い…貴様も複製してやろうか！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "継承を使えば一度書くだけでいいんだよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（重複したコードに赤線を引いた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "怪物は半透明になり、「まだ…真の姿がある…」と呟いて退いた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "やったけど…なんか消えてないよ？次もあるのかも！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（不安そうな相棒の肩をそっと叩いた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  9,
+                         "boss_name":  "未完成の傀儡",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "手足が揃っていない人形が、誰かの命令を待ちながら彷徨っていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "抽象クラスが実装されてない！だから動けないんだよ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "私は…未完成だ…でも…未完成のまま暴れてやる…！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "継承してオーバーライドすれば完成するよ！一緒にやろ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（傀儡の欠けた部分にコードを書き込んだ）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "傀儡は完全な姿に書き直され、穏やかに微笑んで消えていった。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "継承とオーバーライド完璧！感動的だったよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（消えゆく傀儡に向かって小さく手を振った）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  10,
+                         "boss_name":  "コピーペーストの怪物（後編・真の姿）",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "前編で退いた怪物が今度は巨大な真の姿で再び立ち現れた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "大きくなってる！でも恐れない！ポリモーフィズムで挑もう！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "重複こそ我が力…コピーは永遠に…消えぬ呪いだ！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "インターフェースで共通化すればもうコピーは要らないよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（インターフェースの設計図を高く掲げた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "怪物は粉々に砕け、その破片はひとつの美しいメソッドに収束した。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ついにやった！ポリモーフィズム最高すぎるよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（砕けた欠片が輝くのをじっと見つめた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  11,
+                         "boss_name":  "沈黙のクラッシュ",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "何も言わずプログラムを落とす透明な影が、静かに迫ってきていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "NullPointerException！何も言わずに落ちるのが一番怖い！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "…（沈黙）…（沈黙）…クラッシュ…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "try-catchで例外を捕まえよう！沈黙には言葉を！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（try-catchの構文を素早く組み上げた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "沈黙の影は例外ハンドラに捕まり、エラーメッセージとして昇華した。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "例外処理マスター！もう沈黙のクラッシュは怖くない！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（ログに記されたエラーを読み、安堵した）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  12,
+                         "boss_name":  "型なしのカオス",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "何でも受け入れる混沌の海が、型の秩序を溶かし続けていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ジェネリクスがないとObject型で何でも入っちゃうよ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "型など飾りよ！何でも混ぜれば最強だろう！ハハハ！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ジェネリクスで型安全にしよう！カオスに秩序を！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（＜T＞の記号を空中に刻んだ）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "混沌の海は型の檻に収まり、整然としたコレクションに変わった。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ジェネリクス完璧！型安全の世界って美しいね！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（整ったコレクションを静かに抱えた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  13,
+                         "boss_name":  "命令型の亡霊",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "古いコードの記憶が亡霊となり、新しい流儀を拒んでいた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "forループだらけ！ストリームとラムダを知らないんだよ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "ループこそ全て…逐次処理こそ正義…お前も古い時代に帰れ！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "StreamAPIとラムダ式で世界は変わるよ！見せてあげよう！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（ラムダ式を指先から光として放った）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "亡霊は新しいコードの輝きに包まれ、静かに成仏していった。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ラムダとStream完璧！もう怖いものなしだよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（亡霊が消えた場所に花が咲くのを見た）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  14,
+                         "boss_name":  "大バグ神 NULLUS",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "大地の中心に佇む巨神NULLUS。全てのバグを束ねる虚無の存在が目を開いた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "これが…大バグ神NULLUS。でも怖くないよ。ずっと一緒にいたじゃない。"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "よく来た見習いよ…貴様は旅でどれほどの知識を得た…我と語ろうか…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "全部使おう！変数も、ループも、クラスも、例外も全部！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（これまでの旅を思い返し、静かに目を閉じた）"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（そして、ゆっくりと目を開き、NULLUSを真っ直ぐに見据えた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "NULLUSは崩れながらも微笑み、砕けた体から大地に緑が芽吹き始めた。"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "…見事だ…バグの大地よ…今こそ目覚めるがいい…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "やったよ…やったよ！大地が修復されてく！一緒に来てよかった！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（コン子の手をそっと握り、新しい大地の空を見上げた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  15,
+                         "boss_name":  "設計汚染のアーキデーモン",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "バグの大地の最深部。禁断の神殿に、血で書かれた設計書が舞い散っていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ここ…普通じゃないよ。空気が歪んでる…"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "フハハ…よくぞ来た。お前のコードも、いずれ腐敗する…設計など意味がない…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "違う！良い設計があれば変化に耐えられる！負けないで！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（設計書を静かに構え、デーモンを見据えた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "汚染された設計書が浄化され、美しいアーキテクチャの光に変わった。"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "…パターン…原則…これが真の設計か…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "SOLIDとデザインパターン、完璧だったよ！すごすぎる！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（崩れゆく神殿を背に、次の扉へ向かった）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  16,
+                         "boss_name":  "命令型の古代神",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "ラムダの深淵。無数のfor文が渦を巻く暗黒の神殿で、古代神が玉座に座っていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "あの神様…ずっと命令文を唱えてる。古い呪文だよあれ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "for文こそ真理…ループは命令せよ…宣言など邪道だ…StreamなどΩΩ…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "関数型の力を見せてあげよう！簡潔で美しいコードで勝てるよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（ラムダ式を指先に灯し、古代神に向けた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "古代神はStreamの奔流に飲み込まれ、宣言的な光の中に消えていった。"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "…Streamとは…なんと美しい…命令などいらぬ…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "flatMapもgroupingByも完璧だった！関数型マスターだよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（コードが川のように流れる空間を、静かに見渡した）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  17,
+                         "boss_name":  "競合条件の混沌体",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "スレッドの裂け目。複数の影が同時に叫び、時間軸が乱れていた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "うわっ、あれ…何体いるの！？全部同じ動きをしてる！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "我は…同時に…全てだ…どのスレッドが本物か…わかるか…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "並行処理の知識があれば混乱しない！synchronized、覚えてるよね！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（ロックを握りしめ、混沌の中心を見定めた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "適切なロックが競合を断ち、混沌体は一つの安定した形に収束した。"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "…同期…完了…これが秩序か…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "AtomicもCompletableFutureも完璧！並行処理マスターだよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（時間軸が安定した空間で、深く息を吐いた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  18,
+                         "boss_name":  "腐敗コードの魔王",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "技術的負債の廃墟。1万行のメソッドと重複コードが城壁を形成していた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "ひどい…コードスメルが充満してる！マジックナンバーだらけだよ！"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "コピペこそ力！長いメソッドこそ正義！テストなど不要！牙を剥くがいい！"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "リファクタリングとテストでこの城を崩そう！一緒に戦うよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（テストコードを盾に、腐敗した城へ踏み込んだ）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "リファクタリングの光が廃墟を清め、清潔なコードの大地が現れた。"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "…DRY…SRP…これが…綺麗なコードか…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "Extract Method！マジックナンバー撲滅！完璧なリファクタリングだったよ！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（崩れ落ちた城跡に、新しい設計図を置いた）"
+                                             }
+                                         ]
+                     },
+                     {
+                         "id":  19,
+                         "boss_name":  "真・大バグ神 NULLUS-Ω",
+                         "intro_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "虚無の核心。全てのバグが集結した最後の領域に、NULLUSの真の姿が現れた。"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "…これが…本当のNULLUS。CH14で倒したのは、まだ表の姿だったんだ…"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "よくぞここまで来た…アーキテクト。お前の全知識を見せてみろ…Ω…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "今まで学んだ全てを使って！私もついてるよ！絶対に勝てる！"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（CH0からの全ての記憶が走馬灯のように蘇り、静かに構えた）"
+                                             }
+                                         ],
+                         "clear_scene":  [
+                                             {
+                                                 "speaker":  "narration",
+                                                 "text":  "NULLUS-Ωは膨大な知識の光に包まれ、ゆっくりと消滅していった。"
+                                             },
+                                             {
+                                                 "speaker":  "boss",
+                                                 "text":  "…見事だ…真のアーキテクト…バグの大地は…お前のものだ…Ω…"
+                                             },
+                                             {
+                                                 "speaker":  "conko",
+                                                 "text":  "やったよ…本当にやったよ…！全部クリアした…！（涙）"
+                                             },
+                                             {
+                                                 "speaker":  "hero",
+                                                 "text":  "（バグのない、完璧な大地の夜明けを、コン子と並んで見つめた）"
+                                             }
+                                         ]
+                     }
+                 ]
+}
