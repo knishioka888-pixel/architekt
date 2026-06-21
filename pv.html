@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHITEKT ―バグの大地を統べろ― 紹介動画</title>
+<meta name="description" content="Java学習クイズ×RPG「ARCHITEKT」の紹介動画。Flutterによる個人制作。ブラウザで実際に遊べます。">
+<meta property="og:title" content="ARCHITEKT ―バグの大地を統べろ―">
+<meta property="og:description" content="Javaを学べるクイズ×RPG（個人制作）の紹介動画">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://knishioka888-pixel.github.io/architekt/favicon.png">
+<style>
+  :root { --bg:#0D0D1A; --panel:#15152b; --fg:#f5f5fa; --muted:#a7a7c8; --accent:#ffcc4d; --line:#2a2a45; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font-family:"Segoe UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; line-height:1.65; }
+  .wrap { max-width:880px; margin:0 auto; padding:36px 20px 60px; }
+  header { text-align:center; margin-bottom:26px; }
+  .sub { color:var(--accent); font-size:13px; letter-spacing:.28em; margin-bottom:8px; }
+  h1 { font-size:clamp(22px,4.6vw,34px); margin:0 0 8px; letter-spacing:.04em; }
+  .tag { color:var(--muted); font-size:14px; }
+  .videobox { background:#000; border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; box-shadow:0 14px 44px rgba(0,0,0,.55); }
+  video { width:100%; display:block; }
+  .desc { background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:20px 24px; margin-top:26px; }
+  .desc h2 { font-size:15px; margin:0 0 12px; color:var(--accent); letter-spacing:.05em; }
+  .desc ul { margin:0; padding-left:1.2em; color:var(--muted); }
+  .desc li { margin:5px 0; }
+  .cta { text-align:center; margin-top:30px; }
+  .btn { display:inline-block; background:var(--accent); color:#241a00; font-weight:700;
+    text-decoration:none; padding:15px 30px; border-radius:999px; font-size:16px;
+    transition:transform .1s ease, box-shadow .1s ease; box-shadow:0 6px 22px rgba(255,204,77,.32); }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(255,204,77,.45); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:40px; opacity:.8; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="sub">PROJECT ARCHITEKT</div>
+      <h1>ARCHITEKT ―バグの大地を統べろ―</h1>
+      <div class="tag">Java学習クイズ × RPG ／ 個人制作（Flutter）</div>
+    </header>
+
+    <div class="videobox">
+      <video controls preload="metadata" playsinline>
+        <source src="pv.mp4" type="video/mp4">
+        お使いのブラウザは動画再生に対応していません。<a href="pv.mp4">動画をダウンロード</a>
+      </video>
+    </div>
+
+    <div class="desc">
+      <h2>作品について</h2>
+      <ul>
+        <li>Javaの文法・概念を、敵とのクイズバトルで学べるスマートフォン向けRPG。</li>
+        <li>全20章のストーリーバトル、無限塔、弱点克服モード、苦手分析グラフ、習得概念の図鑑、スキル・実績を実装。</li>
+        <li>使用技術：Dart / Flutter・Riverpod・go_router・Hive。Android実機で動作確認。</li>
+      </ul>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="./">▶ ブラウザで実際に遊ぶ（インストール不要・ログイン不要）</a>
+    </div>
+
+    <div class="foot">© 2026 ARCHITEKT — 個人制作</div>
+  </div>
+</body>
+</html>
