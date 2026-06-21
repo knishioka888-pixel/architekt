@@ -12,12 +12,14 @@ enum QuizType {
 class Quiz {
   final String id;
   final QuizType type;
-  final String text;          // 問題文
-  final List<String> choices; // 選択肢（タイプAの場合）
-  final int correctIndex;     // 正解のインデックス
-  final String explanation;   // 解説
-  final String concept;       // 対応する習得概念名
-  final String? codeSnippet;  // コードスニペット（表示用）
+  final String text;           // 問題文
+  final List<String> choices;  // 選択肢（タイプA/B/E）
+  final int correctIndex;      // 正解インデックス（タイプA/B/E）
+  final String explanation;    // 解説
+  final String concept;        // 対応する習得概念名
+  final String? codeSnippet;   // コードスニペット（表示用）
+  final List<String>? sortLines;  // タイプC: 並び替え対象の行（シャッフル済み）
+  final List<int>? correctOrder;  // タイプC: 正解の順序（sortLines のインデックス列）
 
   const Quiz({
     required this.id,
@@ -28,6 +30,8 @@ class Quiz {
     required this.explanation,
     required this.concept,
     this.codeSnippet,
+    this.sortLines,
+    this.correctOrder,
   });
 
   /// IDから所属チャプターIDを抽出する（例: "ch3_q5" → 3）。
@@ -47,5 +51,11 @@ class Quiz {
         explanation: json['explanation'] as String,
         concept: json['concept'] as String,
         codeSnippet: json['code'] as String?,
+        sortLines: json['sortLines'] != null
+            ? List<String>.from(json['sortLines'] as List)
+            : null,
+        correctOrder: json['correctOrder'] != null
+            ? List<int>.from(json['correctOrder'] as List)
+            : null,
       );
 }

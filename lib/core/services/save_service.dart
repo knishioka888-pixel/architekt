@@ -22,7 +22,11 @@ class SaveService {
   static const _keyChTotal     = 'chTotal_';
 
   // 無限塔
-  static const _keyTowerBest   = 'towerBestFloor';
+  static const _keyTowerBest        = 'towerBestFloor';
+  static const _keyTowerBestCombo   = 'towerBestCombo';
+  static const _keyTowerBestNoMiss  = 'towerBestNoMissFloor';
+  static const _keyTowerTotalRuns   = 'towerTotalRuns';
+  static const _keyTowerBossDefeats = 'towerBossDefeats';
 
   // 設定
   static const _keyBgmOn     = 'bgmOn';
@@ -227,5 +231,39 @@ class SaveService {
   static Future<void> saveTowerBestFloor(int floor) async {
     final current = loadTowerBestFloor();
     if (floor > current) await _box.put(_keyTowerBest, floor);
+  }
+
+  /// 無限塔での歴代最高コンボ数
+  static int loadTowerBestCombo() =>
+      _box.get(_keyTowerBestCombo, defaultValue: 0) as int;
+
+  static Future<void> saveTowerBestCombo(int combo) async {
+    if (combo > loadTowerBestCombo()) await _box.put(_keyTowerBestCombo, combo);
+  }
+
+  /// ノーミス（不正解0）でクリアした最高到達階
+  static int loadTowerBestNoMissFloor() =>
+      _box.get(_keyTowerBestNoMiss, defaultValue: 0) as int;
+
+  static Future<void> saveTowerBestNoMissFloor(int floor) async {
+    if (floor > loadTowerBestNoMissFloor()) {
+      await _box.put(_keyTowerBestNoMiss, floor);
+    }
+  }
+
+  /// 無限塔への挑戦回数
+  static int loadTowerTotalRuns() =>
+      _box.get(_keyTowerTotalRuns, defaultValue: 0) as int;
+
+  static Future<void> incrementTowerTotalRuns() async {
+    await _box.put(_keyTowerTotalRuns, loadTowerTotalRuns() + 1);
+  }
+
+  /// 無限塔での累計ボス撃破数（10階ごと）
+  static int loadTowerBossDefeats() =>
+      _box.get(_keyTowerBossDefeats, defaultValue: 0) as int;
+
+  static Future<void> incrementTowerBossDefeats() async {
+    await _box.put(_keyTowerBossDefeats, loadTowerBossDefeats() + 1);
   }
 }

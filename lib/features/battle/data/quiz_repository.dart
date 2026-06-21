@@ -142,17 +142,42 @@ class QuizRepository {
   }
 
   Quiz _parseQuiz(Map<String, dynamic> json) {
+    final typeInt = json['type'] as int;
+    final quizType = QuizType.values[typeInt];
+
+    // タイプC（並び替え）は sortLines を shuffle して correctOrder を計算
+    if (quizType == QuizType.sortC) {
+      final correctLines = List<String>.from(json['sortLines'] as List);
+      final n = correctLines.length;
+      final indices = List<int>.generate(n, (i) => i)..shuffle(Random());
+      final shuffledLines = indices.map((i) => correctLines[i]).toList();
+      // correctOrder[i] = shuffledLines の中で i 番目に正しい行のインデックス
+      final correctOrder = List<int>.generate(n, (i) => indices.indexOf(i));
+
+      return Quiz(
+        id: json['id'] as String,
+        type: quizType,
+        text: json['text'] as String,
+        choices: const [],
+        correctIndex: 0,
+        explanation: json['explanation'] as String,
+        concept: json['concept'] as String,
+        codeSnippet: json['code'] as String?,
+        sortLines: shuffledLines,
+        correctOrder: correctOrder,
+      );
+    }
+
+    // タイプA/B/D/E: 選択肢をシャッフルして正解の位置を更新
     final originalChoices = List<String>.from(json['choices'] as List);
     final originalCorrect = json['correct'] as int;
     final correctText = originalChoices[originalCorrect];
-
-    // 選択肢をシャッフルして正解の位置を更新
     final shuffled = List<String>.from(originalChoices)..shuffle(Random());
     final newCorrectIndex = shuffled.indexOf(correctText);
 
     return Quiz(
       id: json['id'] as String,
-      type: QuizType.values[json['type'] as int],
+      type: quizType,
       text: json['text'] as String,
       choices: shuffled,
       correctIndex: newCorrectIndex,

@@ -10,9 +10,9 @@ class AppTheme {
           secondary: AppColors.accent,
           surface: AppColors.surface,
         ),
+        fontFamily: 'DotGothic16',
         textTheme: const TextTheme(
           headlineLarge: TextStyle(
-            fontFamily: 'monospace',
             color: AppColors.textPrimary,
             fontSize: 24,
             fontWeight: FontWeight.bold,

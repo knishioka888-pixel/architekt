@@ -10,12 +10,14 @@ import '../../../core/services/audio_service.dart';
 import 'widgets/hp_bar.dart';
 import 'widgets/quiz_panel.dart';
 import 'widgets/choice_buttons.dart';
+import 'widgets/sort_panel.dart';
 import 'widgets/conko_dialog.dart';
 import 'widgets/enemy_sprite.dart';
 import 'widgets/damage_float.dart';
 import 'widgets/screen_flash.dart';
 import 'widgets/combo_banner.dart';
 import 'widgets/explanation_panel.dart';
+import '../../../../shared/models/quiz.dart';
 
 class BattleScreen extends ConsumerStatefulWidget {
   final int chapterId;
@@ -145,14 +147,8 @@ class _BattleScreenState extends ConsumerState<BattleScreen> {
                             isCorrect: battle.phase == BattlePhase.correct,
                           ),
 
-                        // 選択肢
-                        ChoiceButtons(
-                          battle: battle,
-                          onChoiceSelected: (i) =>
-                              ref.read(battleProvider.notifier).answerQuestion(i),
-                          onNext: () =>
-                              ref.read(battleProvider.notifier).nextQuestion(),
-                        ),
+                        // 選択肢（タイプ別）
+                        _buildAnswerWidget(context, battle, ref),
 
                         // プレイヤー情報
                         _PlayerInfoBar(battle: battle, scale: uiScale),
@@ -225,6 +221,24 @@ class _BattleScreenState extends ConsumerState<BattleScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildAnswerWidget(BuildContext context, BattleState battle, WidgetRef ref) {
+    if (battle.currentQuestion.type == QuizType.sortC) {
+      return SortPanel(
+        quiz: battle.currentQuestion,
+        phase: battle.phase,
+        onSortSubmitted: (order) =>
+            ref.read(battleProvider.notifier).answerSort(order),
+        onNext: () => ref.read(battleProvider.notifier).nextQuestion(),
+      );
+    }
+    return ChoiceButtons(
+      battle: battle,
+      onChoiceSelected: (i) =>
+          ref.read(battleProvider.notifier).answerQuestion(i),
+      onNext: () => ref.read(battleProvider.notifier).nextQuestion(),
     );
   }
 

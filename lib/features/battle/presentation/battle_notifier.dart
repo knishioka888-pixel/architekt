@@ -257,6 +257,70 @@ class BattleNotifier extends Notifier<BattleState> {
     });
   }
 
+  /// タイプC（並び替え）の回答を処理する
+  void answerSort(List<int> userOrder) {
+    if (state.phase != BattlePhase.question) return;
+    _timer?.cancel();
+
+    final correct = state.currentQuestion.correctOrder;
+    if (correct == null) return;
+
+    final isCorrect = _listsEqual(userOrder, correct);
+    final isCritical = state.timerSeconds >= AppConstants.criticalTimerThreshold;
+
+    SaveService.recordQuizResult(
+      state.currentQuestion.id,
+      state.chapterId,
+      isCorrect,
+    );
+
+    if (isCorrect) {
+      final damage = isCritical
+          ? (AppConstants.correctDamage * AppConstants.criticalMultiplier).toInt()
+          : AppConstants.correctDamage;
+      final newEnemyHp = (state.enemyHp - damage).clamp(0, state.enemyMaxHp);
+      final newCombo = state.comboCount + 1;
+      final newMaxCombo = newCombo > state.maxCombo ? newCombo : state.maxCombo;
+      final newSolved = {...state.solvedQuestionIds, state.currentQuestion.id};
+
+      state = state.copyWith(
+        phase: BattlePhase.correct,
+        enemyHp: newEnemyHp,
+        comboCount: newCombo,
+        maxCombo: newMaxCombo,
+        totalCorrect: state.totalCorrect + 1,
+        solvedQuestionIds: newSolved,
+        totalRemainingSeconds: state.totalRemainingSeconds + state.timerSeconds,
+        lastDamage: damage,
+        wasCritical: isCritical,
+        conkoMessage: newCombo >= AppConstants.comboThreshold
+            ? '$newCombo連続！コンボボーナス！'
+            : 'よし！並び順も完璧！',
+      );
+    } else {
+      final newPlayerHp =
+          (state.playerHp - AppConstants.incorrectDamage).clamp(0, state.playerMaxHp);
+      final newWrong = {...state.wrongQuestionIndices, state.currentQuestionIndex};
+
+      state = state.copyWith(
+        phase: BattlePhase.incorrect,
+        playerHp: newPlayerHp,
+        comboCount: 0,
+        totalWrong: state.totalWrong + 1,
+        wrongQuestionIndices: newWrong,
+        conkoMessage: 'ドンマイ！正しい並び順を確認してみて！',
+      );
+    }
+  }
+
+  bool _listsEqual(List<int> a, List<int> b) {
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
   String _correctLabel() {
     const labels = ['A', 'B', 'C', 'D'];
     final idx = state.currentQuestion.correctIndex;

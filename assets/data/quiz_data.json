@@ -684,6 +684,46 @@
               "correct": 0,
               "concept": "文字列結合の落とし穴",
               "explanation": "左から順に評価されるため、\"答え: \" + 1 → \"答え: 1\"、\"答え: 1\" + 2 → \"答え: 12\" になります。足し算したいなら \"答え: \" + (1 + 2) と括弧が必要です。"
+            },
+            {
+              "id": "ch2_qb1",
+              "type": 1,
+              "text": "10 ÷ 3 の余りを求める演算子を選べ",
+              "code": "int rem = 10 [___] 3;\nSystem.out.println(rem); // 1",
+              "choices": ["%", "/", "*", "+"],
+              "correct": 0,
+              "concept": "剰余演算子",
+              "explanation": "% は剰余（余り）を返す演算子。10 % 3 = 1（10を3で割った余り）。奇数・偶数の判定(n % 2 == 0)など実務でも頻繁に使います。"
+            },
+            {
+              "id": "ch2_qs1",
+              "type": 2,
+              "text": "a と b の合計を計算して出力するコードを正しい順番に並べよ",
+              "sortLines": [
+                "int a = 5;",
+                "int b = 3;",
+                "int sum = a + b;",
+                "System.out.println(sum);"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "演算と変数",
+              "explanation": "変数を宣言してから計算し結果を出力する流れが基本。sum = a + b の計算は a と b が宣言された後でないとコンパイルエラーになります。"
+            },
+            {
+              "id": "ch2_qe1",
+              "type": 4,
+              "text": "このコードのバグはどこにある？",
+              "code": "int x = 5;\nif (x = 10) {\n    System.out.println(\"10です\");\n}",
+              "choices": [
+                "条件式の = を == にするべき（代入と比較の混同）",
+                "変数 x の型が間違っている",
+                "println の引数に変数を使えない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "比較演算子 ==",
+              "explanation": "if 文の条件式に代入演算子 = を書くとコンパイルエラー（boolean でない式を条件に使えない）。比較には必ず == を使いましょう。"
             }
           ]
         }
@@ -942,6 +982,48 @@
               "correct": 0,
               "concept": "三項演算子とif-elseの対応",
               "explanation": "三項演算子は if-else の短縮形。「条件 ? 真 : 偽」を展開すると「if(条件){ 真 } else { 偽 }」になります。短い代入処理には三項演算子、複雑なロジックには if-else が向いています。"
+            },
+            {
+              "id": "ch3_qb1",
+              "type": 1,
+              "text": "スコアが60以上なら「合格」と表示する。[___] に入るキーワードは？",
+              "code": "[___] (score >= 60) {\n    System.out.println(\"合格\");\n}",
+              "choices": ["if", "for", "while", "switch"],
+              "correct": 0,
+              "concept": "if文",
+              "explanation": "条件によって処理を分岐させるには if を使います。( ) 内の条件式が true のときだけ { } 内が実行されます。"
+            },
+            {
+              "id": "ch3_qs1",
+              "type": 2,
+              "text": "「合格/不合格」を分岐するコードを正しい順番に並べよ",
+              "sortLines": [
+                "int score = 75;",
+                "if (score >= 60) {",
+                "    System.out.println(\"合格\");",
+                "} else {",
+                "    System.out.println(\"不合格\");",
+                "}"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "if-else文",
+              "explanation": "if-else の構造は「変数宣言 → if(条件){ } → else{ }」の順。else は if と対になって「それ以外」の処理を書きます。"
+            },
+            {
+              "id": "ch3_qe1",
+              "type": 4,
+              "text": "このコードのバグはどれ？",
+              "code": "int x = 10;\nif (x > 0);\n{\n    System.out.println(\"正\");\n}",
+              "choices": [
+                "if (x > 0) の後ろに ; がある（空文になりブロックが常に実行される）",
+                "変数 x の値が間違っている",
+                "println の文字列が間違っている",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "if文の構文（余分なセミコロン）",
+              "explanation": "if (条件); とすると { } 内は条件に関係なく常に実行されます（if の本体が空文になる）。if の直後にセミコロンを付けてはいけません。"
             }
           ]
         }
@@ -1199,6 +1281,45 @@
               "correct": 0,
               "concept": "無限ループの見分け方",
               "explanation": "while(true) は条件が常に true のため break や return がないと永久に繰り返します。無限ループはプログラムをフリーズさせるバグの原因。ループの終了条件は必ず設計しましょう。"
+            },
+            {
+              "id": "ch4_qb1",
+              "type": 1,
+              "text": "0 から 4 まで繰り返す for 文。[___] に入るのは？",
+              "code": "for ([___] i = 0; i < 5; i++) {\n    System.out.println(i);\n}",
+              "choices": ["int", "var", "String", "boolean"],
+              "correct": 0,
+              "concept": "for文の初期化式",
+              "explanation": "for 文のカウンタ変数は通常 int 型で宣言します。初期化式でカウンタを宣言→条件式で終了判定→更新式で増減、の3つが揃うのが for 文の基本形です。"
+            },
+            {
+              "id": "ch4_qs1",
+              "type": 2,
+              "text": "1から5まで順に出力する for ループを正しい順番に並べよ",
+              "sortLines": [
+                "for (int i = 1; i <= 5; i++) {",
+                "    System.out.println(i);",
+                "}"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "forループの構造",
+              "explanation": "for 文は「ヘッダ → 本体 → 閉じ括弧」の3行構造。i <= 5 が条件（5まで含む）、i++ が毎回の増加処理です。"
+            },
+            {
+              "id": "ch4_qe1",
+              "type": 4,
+              "text": "長さ5の配列を全て出力しようとしているが実行時エラーになる。バグはどれ？",
+              "code": "int[] arr = {1, 2, 3, 4, 5};\nfor (int i = 0; i <= arr.length; i++) {\n    System.out.println(arr[i]);\n}",
+              "choices": [
+                "i <= arr.length を i < arr.length にするべき（最後が範囲外）",
+                "arr の長さが足りない",
+                "println の引数が間違っている",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "配列の範囲外アクセス防止",
+              "explanation": "配列のインデックスは 0 から length-1 まで。i <= arr.length だと i = 5 のとき arr[5] にアクセスしようとし ArrayIndexOutOfBoundsException が発生します。"
             }
           ]
         }
@@ -1456,6 +1577,45 @@
               "correct": 0,
               "concept": "配列とArrayListの違い（予告）",
               "explanation": "配列は宣言時に長さが決まり、後から変えられません。ArrayList は要素を追加・削除するたびに自動でサイズが変わります。コン子「この棚、伸ばせる版が ArrayList だよ！」（CH12で詳しく学びます）"
+            },
+            {
+              "id": "ch5_qb1",
+              "type": 1,
+              "text": "5要素の int 配列を生成する。[___] に入るキーワードは？",
+              "code": "int[] nums = [___] int[5];",
+              "choices": ["new", "create", "make", "alloc"],
+              "correct": 0,
+              "concept": "配列のnewによる生成",
+              "explanation": "配列を new で生成するのが基本。new int[5] は「int型を5つ格納できる領域を確保する」という命令です。全要素は自動的に 0 で初期化されます。"
+            },
+            {
+              "id": "ch5_qs1",
+              "type": 2,
+              "text": "配列の2番目の要素に値を入れて表示するコードを並べよ",
+              "sortLines": [
+                "int[] nums = new int[3];",
+                "nums[1] = 42;",
+                "System.out.println(nums[1]);"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "配列へのアクセス",
+              "explanation": "配列は① new で生成 → ② インデックスで代入 → ③ インデックスで参照 の順。インデックスは 0 始まりなので2番目は [1] です。"
+            },
+            {
+              "id": "ch5_qe1",
+              "type": 4,
+              "text": "最後の要素を出力しようとしているが実行時エラーになる。バグはどれ？",
+              "code": "String[] fruits = {\"apple\", \"banana\", \"cherry\"};\nSystem.out.println(fruits[fruits.length]);",
+              "choices": [
+                "fruits.length は 3 だが最後のインデックスは 2（fruits.length - 1 が正しい）",
+                "String 配列には length プロパティがない",
+                "println に配列要素を渡せない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "配列の最後のインデックス",
+              "explanation": "配列の最後の要素は arr[arr.length - 1] です。arr[arr.length] は存在しないインデックスのため ArrayIndexOutOfBoundsException が発生します。"
             }
           ]
         }
@@ -1713,6 +1873,45 @@
               "correct": 0,
               "concept": "オーバーロードの解決",
               "explanation": "引数の個数が3つなので add(int, int, int) が選ばれ、1+2+3=6 が返されます。Javaは引数の数・型を見て適切なメソッドを自動的に選択します（コンパイル時に決定）。"
+            },
+            {
+              "id": "ch6_qb1",
+              "type": 1,
+              "text": "インスタンスなしで呼べる（静的な）メソッドにする。[___] に入るのは？",
+              "code": "public [___] void greet(String name) {\n    System.out.println(\"Hello, \" + name);\n}",
+              "choices": ["static", "final", "abstract", "void"],
+              "correct": 0,
+              "concept": "staticメソッド",
+              "explanation": "static を付けるとクラスのインスタンスを作らずに ClassName.greet(\"World\") のように呼べます。main メソッドも static なのはそのためです。"
+            },
+            {
+              "id": "ch6_qs1",
+              "type": 2,
+              "text": "2つの整数を受け取り合計を返すメソッド定義を正しい順番に並べよ",
+              "sortLines": [
+                "static int add(int a, int b) {",
+                "    return a + b;",
+                "}"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "メソッドの定義",
+              "explanation": "メソッドは「ヘッダ（戻り値型・名前・引数）→ 本体（return含む）→ 閉じ括弧」の構造。戻り値の型を宣言したら必ず return で値を返します。"
+            },
+            {
+              "id": "ch6_qe1",
+              "type": 4,
+              "text": "2倍を返すメソッドのバグはどれ？",
+              "code": "static int doubleIt(int n) {\n    int result = n * 2;\n}",
+              "choices": [
+                "return result; が抜けている（return文が必要）",
+                "メソッド名が間違っている",
+                "int 型に * 演算子は使えない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "return文",
+              "explanation": "int を返すと宣言したメソッドは必ず return で値を返さなければコンパイルエラー。void 以外のメソッドは全てのパスで return が必要です。"
             }
           ]
         }
@@ -1969,6 +2168,45 @@
               "correct": 0,
               "concept": "クラスのフィールド",
               "explanation": "コン子「覚えてる？変数は『箱』って言ったよね。クラスは『箱の設計図』なの！」フィールドは設計図の中に書かれた「どんな箱を持つか」の定義です。CH1の伏線回収！"
+            },
+            {
+              "id": "ch7_qb1",
+              "type": 1,
+              "text": "「犬」クラスを定義する。[___] に入るキーワードは？",
+              "code": "public [___] Dog {\n    private String name;\n}",
+              "choices": ["class", "struct", "object", "type"],
+              "correct": 0,
+              "concept": "classキーワード",
+              "explanation": "Javaでクラスを定義するには class キーワードを使います。クラスは「オブジェクトの設計図」で、フィールド（状態）とメソッド（振る舞い）を持ちます。"
+            },
+            {
+              "id": "ch7_qs1",
+              "type": 2,
+              "text": "犬クラスのインスタンスを生成して名前を設定するコードを並べよ",
+              "sortLines": [
+                "Dog d = new Dog();",
+                "d.setName(\"ポチ\");",
+                "System.out.println(d.getName());"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "インスタンス生成とgetter/setter",
+              "explanation": "①new でインスタンスを生成 → ② setter でフィールドに値を設定 → ③ getter で値を取得 の流れがカプセル化の基本パターンです。"
+            },
+            {
+              "id": "ch7_qe1",
+              "type": 4,
+              "text": "このコードのバグはどれ？",
+              "code": "class Dog {\n    private String name;\n}\nDog d = new Dog();\nSystem.out.println(d.name);",
+              "choices": [
+                "private フィールドへの直接アクセスはコンパイルエラー（getter が必要）",
+                "Dog クラスの定義が間違っている",
+                "new Dog() の書き方が間違っている",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "カプセル化とアクセス修飾子",
+              "explanation": "private フィールドはクラスの外からアクセスできません。外部から値を取得するには public な getter メソッドを用意する必要があります。"
             }
           ]
         }
@@ -2223,6 +2461,47 @@
               "correct": 0,
               "concept": "finalクラス",
               "explanation": "final を付けたクラスはそれ以上 extends できません。String クラスは final です（独自の文字列クラスを継承して作ることを防いでいます）。"
+            },
+            {
+              "id": "ch8_qb1",
+              "type": 1,
+              "text": "Dog クラスが Animal クラスを継承する。[___] に入るキーワードは？",
+              "code": "public class Dog [___] Animal {\n    // 親の機能を引き継ぐ\n}",
+              "choices": ["extends", "implements", "inherits", "super"],
+              "correct": 0,
+              "concept": "extendsによる継承",
+              "explanation": "extends で親クラスを継承します。子クラスは親のフィールドとメソッドを引き継ぎ、独自の機能を追加できます。Javaの継承は1つの親クラスのみ（単一継承）。"
+            },
+            {
+              "id": "ch8_qs1",
+              "type": 2,
+              "text": "Dog クラスのコンストラクタで親クラスのコンストラクタを呼ぶコードを並べよ",
+              "sortLines": [
+                "class Dog extends Animal {",
+                "    Dog(String name) {",
+                "        super(name);",
+                "    }",
+                "}"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "superコンストラクタ呼び出し",
+              "explanation": "子クラスのコンストラクタで super() を呼ぶと親クラスのコンストラクタが実行されます。super() はコンストラクタの最初の文でなければなりません。"
+            },
+            {
+              "id": "ch8_qe1",
+              "type": 4,
+              "text": "親クラスのメソッドをオーバーライドしようとしているが動作が意図と異なる。バグはどれ？",
+              "code": "class Animal {\n    void speak() { System.out.println(\"...\"); }\n}\nclass Dog extends Animal {\n    void Speak() { System.out.println(\"ワン\"); }\n}",
+              "choices": [
+                "メソッド名が Speak（大文字）になっており speak をオーバーライドできていない",
+                "Animal クラスに void 型のメソッドを定義できない",
+                "子クラスでは親と同名にできない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "@Overrideアノテーション",
+              "explanation": "Speak と speak は別メソッドです。オーバーライドするには名前・引数・戻り値を完全一致させる必要があります。@Override アノテーションを付けるとコンパイル時にミスを検出できます。"
             }
           ]
         }
@@ -2479,6 +2758,48 @@
               "correct": 0,
               "concept": "interfaceの定数参照",
               "explanation": "interface のフィールドは public static final なので、インスタンスなしに「interface名.フィールド名」で参照できます。Config.MAX は 100 を返します。"
+            },
+            {
+              "id": "ch9_qb1",
+              "type": 1,
+              "text": "子クラスに必ず area() の実装を強制する抽象クラス。[___] に入るのは？",
+              "code": "public [___] class Shape {\n    public abstract double area();\n}",
+              "choices": ["abstract", "interface", "static", "final"],
+              "correct": 0,
+              "concept": "abstractクラス",
+              "explanation": "abstract クラスはインスタンス化できず abstract メソッドを持てます。子クラスは全ての abstract メソッドを実装しなければなりません。「未完成の設計図」の役割です。"
+            },
+            {
+              "id": "ch9_qs1",
+              "type": 2,
+              "text": "Flyable インターフェースを定義して Bird クラスが実装するコードを並べよ",
+              "sortLines": [
+                "interface Flyable {",
+                "    void fly();",
+                "}",
+                "class Bird implements Flyable {",
+                "    public void fly() { System.out.println(\"飛ぶ\"); }",
+                "}"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "interfaceとimplements",
+              "explanation": "interface を定義してから implements で実装します。interface は「契約書」、implements は「署名」のイメージ。実装クラスはインターフェースの全メソッドを実装しなければなりません。"
+            },
+            {
+              "id": "ch9_qe1",
+              "type": 4,
+              "text": "このコードはコンパイルエラーになる。原因はどれ？",
+              "code": "abstract class Shape {\n    abstract double area();\n}\nclass Circle extends Shape {\n    double radius = 5;\n}",
+              "choices": [
+                "Circle が abstract メソッド area() を実装していない",
+                "Shape クラスの定義が間違っている",
+                "double 型の変数は abstract クラスで使えない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "abstractメソッドの実装義務",
+              "explanation": "abstract クラスを継承した具象クラスは全ての abstract メソッドを実装しなければコンパイルエラーになります。Circle に area() メソッドを追加する必要があります。"
             }
           ]
         }
@@ -2734,6 +3055,46 @@
               "correct": 0,
               "concept": "ポリモーフィズムの設計指針",
               "explanation": "「具体型でなく抽象型に依存する」のが良い設計の基本。List<String> list = new ArrayList<>() が典型例。ArrayList から LinkedList に変えてもコードの変更が最小限で済みます。"
+            },
+            {
+              "id": "ch10_qb1",
+              "type": 1,
+              "text": "変数 animal が Dog 型かどうか調べる。[___] に入るのは？",
+              "code": "if (animal [___] Dog) {\n    Dog d = (Dog) animal;\n    d.bark();\n}",
+              "choices": ["instanceof", "typeof", "is", "equals"],
+              "correct": 0,
+              "concept": "instanceof演算子",
+              "explanation": "instanceof は「このオブジェクトは指定したクラスのインスタンスか？」を調べる演算子。ダウンキャスト前に instanceof で型確認するのが安全な実装の基本です。"
+            },
+            {
+              "id": "ch10_qs1",
+              "type": 2,
+              "text": "Animal 型の配列に Dog/Cat を入れて全て鳴かせるコードを並べよ",
+              "sortLines": [
+                "Animal[] animals = { new Dog(), new Cat() };",
+                "for (Animal a : animals) {",
+                "    a.speak();",
+                "}"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "ポリモーフィズムの活用",
+              "explanation": "親クラス型の配列に異なる子クラスを格納できます。speak() を呼ぶと実際のオブジェクトの型に応じたメソッドが動的に実行されます。これがポリモーフィズムの力！"
+            },
+            {
+              "id": "ch10_qe1",
+              "type": 4,
+              "text": "このコードは実行時にエラーになる場合がある。原因はどれ？",
+              "code": "Animal animal = new Cat();\nDog d = (Dog) animal;\nd.bark();",
+              "choices": [
+                "Cat を Dog にキャストできない（ClassCastException が発生）",
+                "Animal 型に Cat を代入できない",
+                "bark() は Dog クラスに定義できない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "ClassCastExceptionとinstanceof",
+              "explanation": "実際には Cat のオブジェクトを Dog にキャストすると ClassCastException が発生します。ダウンキャスト前に instanceof で型を確認するのが正しい実装です。"
             }
           ]
         }
@@ -2988,6 +3349,49 @@
               "correct": 0,
               "concept": "例外の握り潰し（アンチパターン）",
               "explanation": "空の catch ブロックはエラーを「なかったこと」にします。問題が発生しても気づけないバグの温床。最低限 e.printStackTrace() でログを残すか、上位に再スローする設計にしましょう。"
+            },
+            {
+              "id": "ch11_qb1",
+              "type": 1,
+              "text": "例外を捕捉するブロック。[___] に入るのは？",
+              "code": "try {\n    int result = 10 / 0;\n} [___] (ArithmeticException e) {\n    System.out.println(\"ゼロ除算！\");\n}",
+              "choices": ["catch", "except", "handle", "rescue"],
+              "correct": 0,
+              "concept": "catch節",
+              "explanation": "catch ブロックは try ブロック内で発生した例外を捕捉します。( ) 内に捕捉する例外の型と変数名を書きます。例外オブジェクトから getMessage() でメッセージを取得できます。"
+            },
+            {
+              "id": "ch11_qs1",
+              "type": 2,
+              "text": "try-catch-finally を正しい順番に並べよ",
+              "sortLines": [
+                "try {",
+                "    int result = 10 / 0;",
+                "} catch (ArithmeticException e) {",
+                "    System.out.println(\"エラー: \" + e.getMessage());",
+                "} finally {",
+                "    System.out.println(\"後片付け完了\");",
+                "}"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "try-catch-finallyの構造",
+              "explanation": "try → catch → finally の順。finally は例外の有無にかかわらず必ず実行されます。ファイルやDBの接続クローズなど「後片付け」に使います。"
+            },
+            {
+              "id": "ch11_qe1",
+              "type": 4,
+              "text": "例外が発生してもプログラムが静かに止まり原因が全くわからない。バグはどれ？",
+              "code": "try {\n    String s = null;\n    s.length();\n} catch (NullPointerException e) {\n}",
+              "choices": [
+                "catch ブロックが空で例外を握り潰している（少なくともログを残すべき）",
+                "NullPointerException をキャッチするのが間違い",
+                "try ブロックの構文が間違っている",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "例外の握り潰し防止",
+              "explanation": "空の catch ブロックは「例外をなかったこと」にします。最低限 e.printStackTrace() でログを残すか、上位に再スロー（throw e）する設計にしましょう。"
             }
           ]
         }
@@ -3242,6 +3646,46 @@
               "correct": 0,
               "concept": "ジェネリクスメソッド",
               "explanation": "ジェネリクスメソッドは戻り値型の前に <T> を宣言します。呼び出し時に型が決まるため、型安全なまま汎用的なメソッドを書けます。T は Type の略で慣習的に使われる名前です。"
+            },
+            {
+              "id": "ch12_qb1",
+              "type": 1,
+              "text": "文字列の ArrayList を生成する。[___] に入るのは？",
+              "code": "List<String> list = [___] ArrayList<>();\nlist.add(\"Hello\");",
+              "choices": ["new", "create", "make", "init"],
+              "correct": 0,
+              "concept": "ArrayListの生成",
+              "explanation": "ArrayList はインターフェース型変数 List<String> に代入することが多いです。<> はダイヤモンド演算子で型引数を省略できます（型推論）。"
+            },
+            {
+              "id": "ch12_qs1",
+              "type": 2,
+              "text": "リストに要素を追加して全件表示するコードを並べよ",
+              "sortLines": [
+                "List<String> list = new ArrayList<>();",
+                "list.add(\"Java\");",
+                "list.add(\"Python\");",
+                "list.forEach(System.out::println);"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "ArrayListの基本操作",
+              "explanation": "① 生成 → ② add で要素追加 → ③ forEach で全件処理 がリスト操作の基本パターン。forEach はラムダ式またはメソッド参照を受け取ります。"
+            },
+            {
+              "id": "ch12_qe1",
+              "type": 4,
+              "text": "このコードは実行時に ConcurrentModificationException が発生する。原因はどれ？",
+              "code": "List<String> list = new ArrayList<>(Arrays.asList(\"a\",\"b\",\"c\"));\nfor (String s : list) {\n    if (s.equals(\"b\")) list.remove(s);\n}",
+              "choices": [
+                "拡張 for ループ中に list.remove() すると例外が発生（removeIf() か Iterator.remove() を使うべき）",
+                "Arrays.asList() の使い方が間違っている",
+                "equals() は String 型に使えない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "ループ中のCollection変更",
+              "explanation": "拡張 for 文でコレクションを走査中に直接 remove() すると ConcurrentModificationException が発生します。削除するには removeIf() を使うか Iterator で it.remove() を呼ぶのが安全です。"
             }
           ]
         }
@@ -3495,6 +3939,46 @@
               "correct": 0,
               "concept": "宣言型プログラミング",
               "explanation": "for ループは「カウンタを増やしながら各要素に...」と手順を書きます。Stream は「偶数だけ選んで2倍にしてリストに集める」と意図を書きます。コードの意図が明確になるのが宣言型の利点です。"
+            },
+            {
+              "id": "ch13_qb1",
+              "type": 1,
+              "text": "長さ3以上の文字列だけを残す Stream 操作。[___] に入るのは？",
+              "code": "list.stream()\n    .[___](s -> s.length() >= 3)\n    .collect(Collectors.toList());",
+              "choices": ["filter", "map", "reduce", "sorted"],
+              "correct": 0,
+              "concept": "Stream.filter()",
+              "explanation": "filter() は条件を満たす要素だけを残す中間操作。ラムダ式でフィルタ条件を書きます。filter → map → collect のパイプラインが Stream の典型的な使い方です。"
+            },
+            {
+              "id": "ch13_qs1",
+              "type": 2,
+              "text": "文字列リストを大文字に変換して出力する Stream を並べよ",
+              "sortLines": [
+                "List<String> names = Arrays.asList(\"alice\", \"bob\");",
+                "names.stream()",
+                "    .map(String::toUpperCase)",
+                "    .forEach(System.out::println);"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "Stream.map()とメソッド参照",
+              "explanation": "stream() で生成 → map() で各要素を変換 → forEach() で終端処理。String::toUpperCase はメソッド参照で s -> s.toUpperCase() と同じ意味です。"
+            },
+            {
+              "id": "ch13_qe1",
+              "type": 4,
+              "text": "このラムダ式のバグはどれ？",
+              "code": "Runnable r = () => {\n    System.out.println(\"Hello\");\n};",
+              "choices": [
+                "Java のラムダは => でなく -> を使う",
+                "Runnable にラムダ式を代入できない",
+                "System.out.println を使えない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "ラムダ式の構文",
+              "explanation": "Java のラムダ式は (引数) -> { 本体 } の構文。=> は JavaScript や C# で使われる記法で Java では無効です。"
             }
           ]
         }
@@ -3745,6 +4229,50 @@
               "correct": 0,
               "concept": "設計の本質",
               "explanation": "カプセル化・継承・ポリモーフィズム・抽象化・SOLID 原則・デザインパターン…これらすべては「変更に強く読みやすいコード」を作るための知恵です。コン子「おめでとう！バグの大地を完全修復したよ！」"
+            },
+            {
+              "id": "ch14_qb1",
+              "type": 1,
+              "text": "Singleton パターンでインスタンスを返すメソッド。[___] に入るのは？",
+              "code": "class Singleton {\n    private static Singleton instance;\n    public [___] Singleton getInstance() {\n        if (instance == null) instance = new Singleton();\n        return instance;\n    }\n}",
+              "choices": ["static", "final", "abstract", "private"],
+              "correct": 0,
+              "concept": "staticメソッドとSingleton",
+              "explanation": "getInstance() を static にすることで、インスタンスを作らずに Singleton.getInstance() と呼べます。Singleton パターンの中核です。"
+            },
+            {
+              "id": "ch14_qs1",
+              "type": 2,
+              "text": "Singleton クラスの基本構造を正しい順番に並べよ",
+              "sortLines": [
+                "class Singleton {",
+                "    private static Singleton instance = null;",
+                "    private Singleton() {}",
+                "    public static Singleton getInstance() {",
+                "        if (instance == null) instance = new Singleton();",
+                "        return instance;",
+                "    }",
+                "}"
+              ],
+              "choices": [],
+              "correct": 0,
+              "concept": "Singletonパターン",
+              "explanation": "Singleton の要素は①private なインスタンスフィールド ②private コンストラクタ ③public static な getInstance() の3つ。コンストラクタを private にすることで外からの new を防ぎます。"
+            },
+            {
+              "id": "ch14_qe1",
+              "type": 4,
+              "text": "このコードは NullPointerException が発生することがある。原因はどれ？",
+              "code": "String name = getUserName();\nSystem.out.println(name.toUpperCase());",
+              "choices": [
+                "getUserName() が null を返す可能性があるのに null チェックをしていない",
+                "toUpperCase() は String 型に使えない",
+                "println に変数を渡せない",
+                "バグはない"
+              ],
+              "correct": 0,
+              "concept": "NullPointerExceptionと防御的プログラミング",
+              "explanation": "null のオブジェクトのメソッドを呼ぶと NullPointerException が発生します。外部メソッドの戻り値は null の可能性を考え、if (name != null) や Optional を使った null チェックが必要です。"
             }
           ]
         }

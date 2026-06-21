@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/rank_service.dart';
 import '../../../core/services/save_service.dart';
+import '../../../shared/widgets/pressable.dart';
 import '../domain/progress_state.dart';
 
 // ─────────────────────────────────────────────────────────
@@ -248,14 +249,21 @@ class _HeaderBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Pressable(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.5),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.black.withOpacity(0.35), Colors.black.withOpacity(0.65)],
+          ),
           borderRadius: BorderRadius.circular(4),
           border: Border.all(color: color.withOpacity(0.6)),
+          boxShadow: [
+            BoxShadow(color: color.withOpacity(0.2), blurRadius: 6),
+          ],
         ),
         child: Row(
           children: [

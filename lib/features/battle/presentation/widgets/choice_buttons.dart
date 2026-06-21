@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../domain/battle_state.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../shared/widgets/pressable.dart';
 
 class ChoiceButtons extends StatelessWidget {
   final BattleState battle;
@@ -84,12 +85,16 @@ class _ChoiceButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Pressable(
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: color,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color.lerp(color, Colors.white, 0.12)!, color],
+          ),
           borderRadius: BorderRadius.circular(6),
           border: Border.all(color: AppColors.buttonBorder.withOpacity(0.5)),
         ),

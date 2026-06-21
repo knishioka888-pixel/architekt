@@ -3,8 +3,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../core/services/audio_service.dart';
 import '../../../core/services/game_settings.dart';
 import '../../../core/services/save_service.dart';
 import '../../../shared/models/quiz.dart';
@@ -14,6 +16,9 @@ import '../../battle/presentation/widgets/conko_dialog.dart';
 import '../../battle/presentation/widgets/enemy_sprite.dart';
 import '../../battle/presentation/widgets/hp_bar.dart';
 import '../../battle/presentation/widgets/screen_flash.dart';
+import '../../battle/presentation/widgets/sort_panel.dart';
+import '../../../shared/widgets/pressable.dart';
+import '../../../shared/widgets/tower_records_card.dart';
 
 // ─── State ────────────────────────────────────────────────
 
@@ -38,6 +43,11 @@ class TowerBattleState {
   final Set<int> wrongQuestionIndices;
   final Set<String> solvedQuestionIds;
   final List<Quiz> originalQuestions;
+  final int runMaxCombo;
+  final bool runNoMiss;
+  final bool isNewFloorRecord;
+  final bool isNewComboRecord;
+  final bool isNewNoMissRecord;
 
   const TowerBattleState({
     required this.floor,
@@ -60,6 +70,11 @@ class TowerBattleState {
     this.wrongQuestionIndices = const {},
     this.solvedQuestionIds = const {},
     this.originalQuestions = const [],
+    this.runMaxCombo = 0,
+    this.runNoMiss = true,
+    this.isNewFloorRecord = false,
+    this.isNewComboRecord = false,
+    this.isNewNoMissRecord = false,
   });
 
   bool get isLastQuestion => currentQuestionIndex >= questions.length - 1;
@@ -88,6 +103,11 @@ class TowerBattleState {
     Set<int>? wrongQuestionIndices,
     Set<String>? solvedQuestionIds,
     List<Quiz>? originalQuestions,
+    int? runMaxCombo,
+    bool? runNoMiss,
+    bool? isNewFloorRecord,
+    bool? isNewComboRecord,
+    bool? isNewNoMissRecord,
   }) =>
       TowerBattleState(
         floor: floor ?? this.floor,
@@ -110,6 +130,11 @@ class TowerBattleState {
         wrongQuestionIndices: wrongQuestionIndices ?? this.wrongQuestionIndices,
         solvedQuestionIds: solvedQuestionIds ?? this.solvedQuestionIds,
         originalQuestions: originalQuestions ?? this.originalQuestions,
+        runMaxCombo: runMaxCombo ?? this.runMaxCombo,
+        runNoMiss: runNoMiss ?? this.runNoMiss,
+        isNewFloorRecord: isNewFloorRecord ?? this.isNewFloorRecord,
+        isNewComboRecord: isNewComboRecord ?? this.isNewComboRecord,
+        isNewNoMissRecord: isNewNoMissRecord ?? this.isNewNoMissRecord,
       );
 }
 
@@ -154,11 +179,18 @@ class TowerNotifier extends Notifier<TowerBattleState> {
     final repo = ref.read(quizRepositoryProvider);
     _allQuestions = await repo.loadAllQuestions();
     _towerQuestions = await repo.loadTowerQuestions();
+    await SaveService.incrementTowerTotalRuns();
     await _startFloor(1, _playerMaxHp);
   }
 
-  Future<void> _startFloor(int floor, int currentHp) async {
+  Future<void> _startFloor(
+    int floor,
+    int currentHp, {
+    int runMaxCombo = 0,
+    bool runNoMiss = true,
+  }) async {
     _timer?.cancel();
+    AudioService.instance.playBgm(_bgmForFloor(floor));
     final questions = _selectQuestions(floor);
     final enemyData = _enemyForFloor(floor);
     final enemyHp = floor * 10;
@@ -184,6 +216,8 @@ class TowerNotifier extends Notifier<TowerBattleState> {
           ? '⚠️ ${floor}階！ボスが待ってるよ！'
           : '${floor}階に突入！',
       originalQuestions: questions,
+      runMaxCombo: runMaxCombo,
+      runNoMiss: runNoMiss,
     );
     _startTimer();
   }
@@ -203,6 +237,13 @@ class TowerNotifier extends Notifier<TowerBattleState> {
     if (pool.isEmpty) pool.addAll(_allQuestions);
     pool.shuffle(_rng);
     return pool.take(_questionsPerFloor).toList();
+  }
+
+  /// フロア帯ごとにバトルBGMを切り替える（1-10/11-20/21階〜）
+  String _bgmForFloor(int floor) {
+    if (floor > 20) return AppAssets.bgmBattle3;
+    if (floor > 10) return AppAssets.bgmBattle2;
+    return AppAssets.bgmBattle;
   }
 
   (String, String) _enemyForFloor(int floor) {
@@ -226,6 +267,69 @@ class TowerNotifier extends Notifier<TowerBattleState> {
     return normals[floor % normals.length];
   }
 
+  void answerSort(List<int> userOrder) {
+    if (state.phase != BattlePhase.question) return;
+    _timer?.cancel();
+
+    final correct = state.currentQuestion.correctOrder;
+    if (correct == null) return;
+
+    final isCorrect = _listsEqual(userOrder, correct);
+    final isCritical = state.timerSeconds >= AppConstants.criticalTimerThreshold;
+
+    SaveService.recordQuizResult(
+      state.currentQuestion.id,
+      state.currentQuestion.chapterIdFromId,
+      isCorrect,
+    );
+
+    if (isCorrect) {
+      final damage = isCritical
+          ? (AppConstants.correctDamage * AppConstants.criticalMultiplier).toInt()
+          : AppConstants.correctDamage;
+      final newEnemyHp = (state.enemyHp - damage).clamp(0, state.enemyMaxHp);
+      final newCombo = state.comboCount + 1;
+      AudioService.instance.playSe(
+        newCombo >= AppConstants.comboThreshold
+            ? AppAssets.seCombo
+            : AppAssets.seCorrect,
+      );
+      state = state.copyWith(
+        phase: BattlePhase.correct,
+        enemyHp: newEnemyHp,
+        comboCount: newCombo,
+        maxCombo: newCombo > state.maxCombo ? newCombo : state.maxCombo,
+        runMaxCombo: newCombo > state.runMaxCombo ? newCombo : state.runMaxCombo,
+        totalCorrect: state.totalCorrect + 1,
+        solvedQuestionIds: {...state.solvedQuestionIds, state.currentQuestion.id},
+        conkoMessage: newCombo >= AppConstants.comboThreshold
+            ? '$newCombo連続！コンボボーナス！'
+            : 'よし！並び順も完璧！',
+      );
+    } else {
+      final newPlayerHp =
+          (state.playerHp - AppConstants.incorrectDamage).clamp(0, state.playerMaxHp);
+      AudioService.instance.playSe(AppAssets.seIncorrect);
+      state = state.copyWith(
+        phase: BattlePhase.incorrect,
+        playerHp: newPlayerHp,
+        comboCount: 0,
+        totalWrong: state.totalWrong + 1,
+        runNoMiss: false,
+        wrongQuestionIndices: {...state.wrongQuestionIndices, state.currentQuestionIndex},
+        conkoMessage: 'ドンマイ！正しい並び順を確認してね！',
+      );
+    }
+  }
+
+  bool _listsEqual(List<int> a, List<int> b) {
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
   void answerQuestion(int choiceIndex) {
     if (state.phase != BattlePhase.question) return;
     _timer?.cancel();
@@ -245,11 +349,17 @@ class TowerNotifier extends Notifier<TowerBattleState> {
           : AppConstants.correctDamage;
       final newEnemyHp = (state.enemyHp - damage).clamp(0, state.enemyMaxHp);
       final newCombo = state.comboCount + 1;
+      AudioService.instance.playSe(
+        newCombo >= AppConstants.comboThreshold
+            ? AppAssets.seCombo
+            : AppAssets.seCorrect,
+      );
       state = state.copyWith(
         phase: BattlePhase.correct,
         enemyHp: newEnemyHp,
         comboCount: newCombo,
         maxCombo: newCombo > state.maxCombo ? newCombo : state.maxCombo,
+        runMaxCombo: newCombo > state.runMaxCombo ? newCombo : state.runMaxCombo,
         totalCorrect: state.totalCorrect + 1,
         solvedQuestionIds: {...state.solvedQuestionIds, state.currentQuestion.id},
         selectedChoiceIndex: choiceIndex,
@@ -260,11 +370,13 @@ class TowerNotifier extends Notifier<TowerBattleState> {
     } else {
       final newPlayerHp =
           (state.playerHp - AppConstants.incorrectDamage).clamp(0, state.playerMaxHp);
+      AudioService.instance.playSe(AppAssets.seIncorrect);
       state = state.copyWith(
         phase: BattlePhase.incorrect,
         playerHp: newPlayerHp,
         comboCount: 0,
         totalWrong: state.totalWrong + 1,
+        runNoMiss: false,
         selectedChoiceIndex: choiceIndex,
         wrongQuestionIndices: {...state.wrongQuestionIndices, state.currentQuestionIndex},
         conkoMessage: 'ドンマイ！覚えておいて！',
@@ -274,15 +386,21 @@ class TowerNotifier extends Notifier<TowerBattleState> {
 
   void nextQuestion() {
     if (state.enemyHp <= 0) {
-      SaveService.saveTowerBestFloor(state.floor);
+      final records = _recordFloorClear();
+      AudioService.instance.playSe(AppAssets.seVictory);
       state = state.copyWith(
         phase: BattlePhase.victory,
         conkoMessage: '${state.floor}階クリア！次の階へ！',
+        isNewFloorRecord: records.isNewFloorRecord,
+        isNewComboRecord: records.isNewComboRecord,
+        isNewNoMissRecord: records.isNewNoMissRecord,
       );
       return;
     }
     if (state.playerHp <= 0) {
       SaveService.saveTowerBestFloor(state.floor);
+      SaveService.saveTowerBestCombo(state.runMaxCombo);
+      AudioService.instance.playSe(AppAssets.seDefeat);
       state = state.copyWith(
         phase: BattlePhase.defeat,
         conkoMessage: 'バグに飲み込まれた…${state.floor}階で力尽きた…',
@@ -292,10 +410,14 @@ class TowerNotifier extends Notifier<TowerBattleState> {
     if (state.isLastQuestion) {
       final wrongIndices = state.wrongQuestionIndices;
       if (wrongIndices.isEmpty) {
-        SaveService.saveTowerBestFloor(state.floor);
+        final records = _recordFloorClear();
+        AudioService.instance.playSe(AppAssets.seVictory);
         state = state.copyWith(
           phase: BattlePhase.victory,
           conkoMessage: '全問正解！${state.floor}階クリア！',
+          isNewFloorRecord: records.isNewFloorRecord,
+          isNewComboRecord: records.isNewComboRecord,
+          isNewNoMissRecord: records.isNewNoMissRecord,
         );
         return;
       }
@@ -323,7 +445,34 @@ class TowerNotifier extends Notifier<TowerBattleState> {
   }
 
   Future<void> goNextFloor() async {
-    await _startFloor(state.floor + 1, state.playerHp);
+    await _startFloor(
+      state.floor + 1,
+      state.playerHp,
+      runMaxCombo: state.runMaxCombo,
+      runNoMiss: state.runNoMiss,
+    );
+  }
+
+  ({bool isNewFloorRecord, bool isNewComboRecord, bool isNewNoMissRecord})
+      _recordFloorClear() {
+    final prevBestFloor = SaveService.loadTowerBestFloor();
+    final prevBestCombo = SaveService.loadTowerBestCombo();
+    final prevBestNoMissFloor = SaveService.loadTowerBestNoMissFloor();
+
+    SaveService.saveTowerBestFloor(state.floor);
+    SaveService.saveTowerBestCombo(state.runMaxCombo);
+    if (state.runNoMiss) {
+      SaveService.saveTowerBestNoMissFloor(state.floor);
+    }
+    if (state.floor % 10 == 0) {
+      SaveService.incrementTowerBossDefeats();
+    }
+
+    return (
+      isNewFloorRecord: state.floor > prevBestFloor,
+      isNewComboRecord: state.runMaxCombo > prevBestCombo,
+      isNewNoMissRecord: state.runNoMiss && state.floor > prevBestNoMissFloor,
+    );
   }
 
   void _startTimer() {
@@ -339,6 +488,12 @@ class TowerNotifier extends Notifier<TowerBattleState> {
   }
 }
 
+/// 塔から撤退してワールドマップへ戻る（BGMをタイトル曲に戻す）
+void _exitTowerToMap(BuildContext context) {
+  AudioService.instance.playBgm(AppAssets.bgmTitle);
+  context.go('/map');
+}
+
 // ─── Screen ───────────────────────────────────────────────
 
 class InfiniteTowerScreen extends ConsumerStatefulWidget {
@@ -349,18 +504,22 @@ class InfiniteTowerScreen extends ConsumerStatefulWidget {
 }
 
 class _InfiniteTowerScreenState extends ConsumerState<InfiniteTowerScreen> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(towerProvider.notifier).init();
-    });
-  }
+  bool _started = false;
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(towerProvider);
     final notifier = ref.read(towerProvider.notifier);
+
+    if (!_started) {
+      return _TowerMenuScreen(
+        onStart: () {
+          setState(() => _started = true);
+          notifier.init();
+        },
+        onExit: () => _exitTowerToMap(context),
+      );
+    }
 
     if (state.phase == BattlePhase.ready) {
       return const Scaffold(
@@ -371,16 +530,21 @@ class _InfiniteTowerScreenState extends ConsumerState<InfiniteTowerScreen> {
     if (state.phase == BattlePhase.victory) {
       return _FloorClearScreen(
         floor: state.floor,
+        runMaxCombo: state.runMaxCombo,
+        isNewFloorRecord: state.isNewFloorRecord,
+        isNewComboRecord: state.isNewComboRecord,
+        isNewNoMissRecord: state.isNewNoMissRecord,
         onNext: () => notifier.goNextFloor(),
-        onExit: () => context.go('/map'),
+        onExit: () => _exitTowerToMap(context),
       );
     }
     if (state.phase == BattlePhase.defeat) {
       return _GameOverScreen(
         floor: state.floor,
         bestFloor: SaveService.loadTowerBestFloor(),
+        runMaxCombo: state.runMaxCombo,
         onRetry: () => notifier.init(),
-        onExit: () => context.go('/map'),
+        onExit: () => _exitTowerToMap(context),
       );
     }
 
@@ -424,11 +588,23 @@ class _InfiniteTowerScreenState extends ConsumerState<InfiniteTowerScreen> {
                           total: state.questions.length,
                         ),
                         const SizedBox(height: 8),
-                        if (state.phase == BattlePhase.question)
-                          _TowerChoices(
-                            choices: state.currentQuestion.choices,
-                            onSelect: (i) => notifier.answerQuestion(i),
-                          ),
+                        if (state.phase == BattlePhase.question ||
+                            state.phase == BattlePhase.correct ||
+                            state.phase == BattlePhase.incorrect)
+                          state.currentQuestion.type == QuizType.sortC
+                              ? SortPanel(
+                                  quiz: state.currentQuestion,
+                                  phase: state.phase,
+                                  onSortSubmitted: (order) =>
+                                      notifier.answerSort(order),
+                                  onNext: () => notifier.nextQuestion(),
+                                )
+                              : (state.phase == BattlePhase.question
+                                  ? _TowerChoices(
+                                      choices: state.currentQuestion.choices,
+                                      onSelect: (i) => notifier.answerQuestion(i),
+                                    )
+                                  : const SizedBox.shrink()),
                         if (state.phase == BattlePhase.correct ||
                             state.phase == BattlePhase.incorrect)
                           _TowerExplanation(
@@ -457,6 +633,105 @@ class _InfiniteTowerScreenState extends ConsumerState<InfiniteTowerScreen> {
             const ScreenFlash(color: Colors.green),
           if (state.phase == BattlePhase.incorrect)
             const ScreenFlash(color: Colors.red),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Tower Menu ───────────────────────────────────────────
+
+class _TowerMenuScreen extends StatelessWidget {
+  final VoidCallback onStart;
+  final VoidCallback onExit;
+  const _TowerMenuScreen({required this.onStart, required this.onExit});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF0A0A1A),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('🗼', style: TextStyle(fontSize: 56)),
+                const SizedBox(height: 8),
+                const Text(
+                  '無限塔',
+                  style: TextStyle(
+                    color: Colors.purple,
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 6,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'バグの大地に伸びる、終わりなき試練の塔',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white54, fontSize: 12),
+                ),
+                const SizedBox(height: 24),
+                const TowerRecordsCard(),
+                const SizedBox(height: 16),
+                const _TowerRulesCard(),
+                const SizedBox(height: 32),
+                _TowerBtn(label: '挑戦開始', color: Colors.purple, onTap: onStart),
+                const SizedBox(height: 12),
+                _TowerBtn(label: 'ワールドマップへ戻る', color: Colors.white38, onTap: onExit),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TowerRulesCard extends StatelessWidget {
+  const _TowerRulesCard();
+
+  @override
+  Widget build(BuildContext context) {
+    const rules = [
+      '・1階ずつ上昇する無限の挑戦。敵は階を追うごとに強くなる',
+      '・5問1セット。正解で敵にダメージ、不正解でHPが減る',
+      '・HPが0になるとそこで挑戦終了（到達階数が記録される）',
+      '・10階ごとにボスフロアが出現',
+      '・フロアクリアごとにHPが少し回復',
+      '・1〜10階／11〜20階／21階以降でBGMが変化',
+      '・自己ベスト更新時は記念演出と効果音でお知らせ',
+    ];
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.05),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.purple.withOpacity(0.3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            '◆ 遊び方',
+            style: TextStyle(
+              color: Colors.purple,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1,
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (final rule in rules)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Text(rule,
+                  style: const TextStyle(color: Colors.white70, fontSize: 11)),
+            ),
         ],
       ),
     );
@@ -560,13 +835,20 @@ class _TowerChoices extends StatelessWidget {
       children: List.generate(choices.length, (i) {
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: GestureDetector(
+          child: Pressable(
             onTap: () => onSelect(i),
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFF1A1A2E),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.purple.withOpacity(0.18),
+                    const Color(0xFF1A1A2E),
+                  ],
+                ),
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: Colors.purple.withOpacity(0.5)),
               ),
@@ -636,21 +918,32 @@ class _TowerExplanation extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
-          Text('正解: ${quiz.choices[quiz.correctIndex]}',
-              style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          if (quiz.type != QuizType.sortC)
+            Text('正解: ${quiz.choices.isNotEmpty ? quiz.choices[quiz.correctIndex] : ""}',
+                style: const TextStyle(color: Colors.white70, fontSize: 12)),
           const SizedBox(height: 4),
           Text(quiz.explanation,
               style: const TextStyle(color: Colors.white54, fontSize: 11)),
           const SizedBox(height: 10),
-          GestureDetector(
+          Pressable(
             onTap: onNext,
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 10),
               decoration: BoxDecoration(
-                color: Colors.purple.withOpacity(0.2),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.purple.withOpacity(0.35),
+                    Colors.purple.withOpacity(0.1),
+                  ],
+                ),
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: Colors.purple.withOpacity(0.6)),
+                boxShadow: [
+                  BoxShadow(color: Colors.purple.withOpacity(0.25), blurRadius: 8),
+                ],
               ),
               child: const Text('次へ ►',
                   textAlign: TextAlign.center,
@@ -690,7 +983,7 @@ class _TowerHeader extends StatelessWidget {
       child: Row(
         children: [
           GestureDetector(
-            onTap: () => context.go('/map'),
+            onTap: () => _exitTowerToMap(context),
             child: const Text('← 撤退',
                 style: TextStyle(color: Colors.white54, fontSize: 12)),
           ),
@@ -735,10 +1028,21 @@ class _TowerHeader extends StatelessWidget {
 
 class _FloorClearScreen extends StatelessWidget {
   final int floor;
+  final int runMaxCombo;
+  final bool isNewFloorRecord;
+  final bool isNewComboRecord;
+  final bool isNewNoMissRecord;
   final VoidCallback onNext;
   final VoidCallback onExit;
-  const _FloorClearScreen(
-      {required this.floor, required this.onNext, required this.onExit});
+  const _FloorClearScreen({
+    required this.floor,
+    required this.runMaxCombo,
+    required this.isNewFloorRecord,
+    required this.isNewComboRecord,
+    required this.isNewNoMissRecord,
+    required this.onNext,
+    required this.onExit,
+  });
 
   String _titleFor(int f) {
     if (f >= 50) return '塔の覇者';
@@ -751,36 +1055,114 @@ class _FloorClearScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isBoss = floor % 10 == 0;
+    final hasNewRecord = isNewFloorRecord || isNewComboRecord || isNewNoMissRecord;
     return Scaffold(
       backgroundColor: const Color(0xFF0A0A1A),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                isBoss ? '⚠️ BOSS CLEAR ⚠️' : 'FLOOR CLEAR',
-                style: TextStyle(
-                    color: isBoss ? Colors.red : Colors.purple,
-                    fontSize: 14,
-                    letterSpacing: 3),
-              ),
-              const SizedBox(height: 12),
-              Text('$floor 階',
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 48,
-                      fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              Text('称号：${_titleFor(floor)}',
-                  style: const TextStyle(color: Colors.amber, fontSize: 16)),
-              const SizedBox(height: 32),
-              _TowerBtn(label: '${floor + 1}階へ進む', color: Colors.purple, onTap: onNext),
-              const SizedBox(height: 12),
-              _TowerBtn(label: 'ワールドマップへ戻る', color: Colors.white38, onTap: onExit),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  isBoss ? '⚠️ BOSS CLEAR ⚠️' : 'FLOOR CLEAR',
+                  style: TextStyle(
+                      color: isBoss ? Colors.red : Colors.purple,
+                      fontSize: 14,
+                      letterSpacing: 3),
+                ),
+                const SizedBox(height: 12),
+                Text('$floor 階',
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 48,
+                        fontWeight: FontWeight.bold)),
+                const SizedBox(height: 8),
+                Text('称号：${_titleFor(floor)}',
+                    style: const TextStyle(color: Colors.amber, fontSize: 16)),
+                if (hasNewRecord) ...[
+                  const SizedBox(height: 16),
+                  _NewRecordBanner(
+                    isNewFloorRecord: isNewFloorRecord,
+                    isNewComboRecord: isNewComboRecord,
+                    isNewNoMissRecord: isNewNoMissRecord,
+                    runMaxCombo: runMaxCombo,
+                  ),
+                ],
+                const SizedBox(height: 32),
+                _TowerBtn(label: '${floor + 1}階へ進む', color: Colors.purple, onTap: onNext),
+                const SizedBox(height: 12),
+                _TowerBtn(label: 'ワールドマップへ戻る', color: Colors.white38, onTap: onExit),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─── New Record Banner ────────────────────────────────────
+
+class _NewRecordBanner extends StatelessWidget {
+  final bool isNewFloorRecord;
+  final bool isNewComboRecord;
+  final bool isNewNoMissRecord;
+  final int runMaxCombo;
+  const _NewRecordBanner({
+    required this.isNewFloorRecord,
+    required this.isNewComboRecord,
+    required this.isNewNoMissRecord,
+    required this.runMaxCombo,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = <String>[
+      if (isNewFloorRecord) '🎉 最高到達階 更新！',
+      if (isNewNoMissRecord) '✨ ノーミス最高到達階 更新！',
+      if (isNewComboRecord) '🔥 最高コンボ 新記録！（$runMaxCombo連続）',
+    ];
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 600),
+      curve: Curves.elasticOut,
+      builder: (_, value, child) => Transform.scale(scale: value, child: child),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              AppColors.gold.withOpacity(0.25),
+              Colors.orange.withOpacity(0.15),
             ],
           ),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.gold.withOpacity(0.6), width: 1.5),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.gold.withOpacity(0.4),
+              blurRadius: 16,
+              spreadRadius: 2,
+            ),
+          ],
+        ),
+        child: Column(
+          children: lines
+              .map((line) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Text(
+                      line,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          color: AppColors.gold,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ))
+              .toList(),
         ),
       ),
     );
@@ -792,43 +1174,52 @@ class _FloorClearScreen extends StatelessWidget {
 class _GameOverScreen extends StatelessWidget {
   final int floor;
   final int bestFloor;
+  final int runMaxCombo;
   final VoidCallback onRetry;
   final VoidCallback onExit;
   const _GameOverScreen(
-      {required this.floor, required this.bestFloor, required this.onRetry, required this.onExit});
+      {required this.floor,
+      required this.bestFloor,
+      required this.runMaxCombo,
+      required this.onRetry,
+      required this.onExit});
 
   @override
   Widget build(BuildContext context) {
     final isNewRecord = floor >= bestFloor;
     return Scaffold(
       backgroundColor: const Color(0xFF0A0A1A),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text('GAME OVER',
-                  style: TextStyle(
-                      color: Colors.red,
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 4)),
-              const SizedBox(height: 16),
-              Text('到達階数：$floor 階',
-                  style: const TextStyle(color: Colors.white, fontSize: 20)),
-              const SizedBox(height: 8),
-              if (isNewRecord)
-                const Text('🎉 NEW RECORD!',
-                    style: TextStyle(color: Colors.amber, fontSize: 16))
-              else
-                Text('ベスト：$bestFloor 階',
-                    style: const TextStyle(color: Colors.white54, fontSize: 14)),
-              const SizedBox(height: 32),
-              _TowerBtn(label: '最初からやり直す', color: Colors.red, onTap: onRetry),
-              const SizedBox(height: 12),
-              _TowerBtn(label: 'ワールドマップへ戻る', color: Colors.white38, onTap: onExit),
-            ],
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('GAME OVER',
+                    style: TextStyle(
+                        color: Colors.red,
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 4)),
+                const SizedBox(height: 16),
+                Text('到達階数：$floor 階',
+                    style: const TextStyle(color: Colors.white, fontSize: 20)),
+                const SizedBox(height: 8),
+                if (isNewRecord)
+                  const Text('🎉 NEW RECORD!',
+                      style: TextStyle(color: Colors.amber, fontSize: 16))
+                else
+                  Text('ベスト：$bestFloor 階',
+                      style: const TextStyle(color: Colors.white54, fontSize: 14)),
+                const SizedBox(height: 24),
+                TowerRecordsCard(currentRunCombo: runMaxCombo),
+                const SizedBox(height: 32),
+                _TowerBtn(label: '最初からやり直す', color: Colors.red, onTap: onRetry),
+                const SizedBox(height: 12),
+                _TowerBtn(label: 'ワールドマップへ戻る', color: Colors.white38, onTap: onExit),
+              ],
+            ),
           ),
         ),
       ),
@@ -844,15 +1235,26 @@ class _TowerBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final glowColor = color == Colors.white38 ? Colors.white24 : color;
+    return Pressable(
       onTap: onTap,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.15),
-          borderRadius: BorderRadius.circular(4),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [color.withOpacity(0.30), color.withOpacity(0.08)],
+          ),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(color: color.withOpacity(0.6)),
+          boxShadow: [
+            BoxShadow(
+              color: glowColor.withOpacity(0.25),
+              blurRadius: 8,
+            ),
+          ],
         ),
         child: Text(
           label,
